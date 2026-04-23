@@ -1,0 +1,38 @@
+[project]
+name = "chunking-strategies"
+version = "0.1.0"
+description = "Learning project: semantic, hierarchical, and markdown-header chunking strategies for RAG pipelines"
+requires-python = ">=3.11"
+dependencies = [
+    # Core chunking — all extras includes semantic + model support
+    "chonkie[all]>=1.6.4",
+
+    # Confluence extractor
+    "atlassian-python-api>=3.41",
+    "beautifulsoup4>=4.12",
+
+    # SharePoint extractor
+    "requests>=2.31",
+    "pdfplumber>=0.10",
+    "python-docx>=1.1",
+
+    # Config
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["shared", "chunkers", "extractors"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

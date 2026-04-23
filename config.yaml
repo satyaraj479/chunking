@@ -1,0 +1,41 @@
+# Chunking pipeline configuration
+# --------------------------------
+# Switch 'strategy' to change which chunker is active in a full pipeline.
+# The demo.py runs all three side-by-side for learning purposes.
+
+chunking:
+  strategy: "markdown_header"   # markdown_header | semantic | hierarchical
+
+  # Markdown Header Chunker settings
+  markdown_header:
+    max_chunk_size: 1500         # cap sections longer than this (chars)
+    chunk_overlap: 100
+
+  # Semantic Chunker settings
+  semantic:
+    model_name: "all-MiniLM-L6-v2"
+    breakpoint_threshold_type: "percentile"   # percentile | standard_deviation | interquartile
+    breakpoint_threshold_amount: 95           # 95 = split only top-5% similarity drops
+    device: null                              # null = auto (cpu / cuda / mps)
+
+  # Hierarchical (Parent-Child) Chunker settings
+  hierarchical:
+    parent_size: 1500
+    child_size: 300
+    parent_overlap: 100
+    child_overlap: 30
+
+# Data sources (set env vars — never hardcode credentials)
+sources:
+  confluence:
+    url_env: CONFLUENCE_URL        # https://your-org.atlassian.net
+    user_env: CONFLUENCE_USER      # you@example.com
+    token_env: CONFLUENCE_TOKEN    # API token
+    space_key_env: CONFLUENCE_SPACE
+
+  sharepoint:
+    tenant_id_env: SHAREPOINT_TENANT_ID
+    client_id_env: SHAREPOINT_CLIENT_ID
+    client_secret_env: SHAREPOINT_CLIENT_SECRET
+    drive_id_env: SHAREPOINT_DRIVE_ID
+    folder_path_env: SHAREPOINT_FOLDER   # default: /
